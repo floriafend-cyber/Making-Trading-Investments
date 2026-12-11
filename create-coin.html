@@ -4,10 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>BillionairesXchange | Create Your Own Coin</title>
-    <link rel="icon" type="APP-Logo.png" href="APP-logo.png" />
+    <link rel="icon" type="image/png" href="BillionairesXchange-Logo.png" />
     <meta
       name="description"
-      content="Create your own cryptocurrency coin on Makings marketplace - Easy coin creation and publishing"
+      content="Create your own cryptocurrency coin on BillionairesXchange marketplace - Easy coin creation and publishing"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,11 +29,12 @@
 
       <nav class="main-nav" aria-label="Main navigation">
         <a href="index.html#home">Home</a>
-        <a href="index.html#trade">Trade</a>
+        <a href="trade.html">Trade</a>
         <a href="shop.html">Shop</a>
-        <a href="bot-trading.html">Bot Trading</a>
-        <a href="index.html#wallet">Treasury/Wallet</a>
+        <a href="bot-trading.html">Trading Bot</a>
+        <a href="treasury.html#wallet">Wallet</a>
         <a href="create-coin.html">Create Coin</a>
+        <a href="about-support.html">About</a>
       </nav>
 
       <div class="nav-actions">
@@ -49,10 +50,25 @@
             <span class="eyebrow">Custom markets</span>
             <h2>Create your own coin</h2>
           </div>
+          <a class="btn btn-secondary" href="investment.html#coins">Invest in Coins</a>
         </div>
 
         <div class="coin-layout">
           <form class="card-glass coin-form" id="coinForm">
+            <label>
+              Deployment network
+              <select id="coinNetwork" name="network">
+                <option value="ethereum">Ethereum</option>
+                <option value="bsc">BNB Smart Chain</option>
+                <option value="polygon" selected>Polygon PoS</option>
+              </select>
+            </label>
+            <div class="coin-chain-notice">
+              <strong id="coinNetworkName">Polygon PoS</strong>
+              <span id="coinNetworkNotice">ERC-20 deployment requires a wallet on Polygon PoS and POL for gas. Review and confirm the transaction in your wallet.</span>
+            </div>
+            <button class="btn btn-secondary coin-wallet-button" id="coinWalletButton" type="button">Connect Polygon PoS wallet</button>
+            <p class="coin-wallet-status" id="coinWalletStatus" role="status">Wallet not connected</p>
             <label>
               Coin name
               <input type="text" name="coinName" placeholder="e.g. Kings Gold" required />
@@ -70,27 +86,45 @@
               <input type="file" name="coinImage" accept="image/*" />
             </label>
             <label>
-              Publish fee
-              <input type="number" name="publishFee" min="50" value="150" />
+              Initial supply (18 decimals)
+              <input type="number" name="initialSupply" min="0.000000000000000001" step="any" value="1000000" required />
             </label>
-            <button class="btn coin-publish-button" type="submit">Publish to market</button>
+            <button class="btn coin-publish-button" id="coinPublishButton" type="submit">Deploy ERC-20 on Polygon PoS</button>
+            <p class="coin-deployment-status" id="coinDeploymentStatus" role="status" aria-live="polite"></p>
           </form>
 
-          <div class="card-glass custom-coin-list">
-            <h3>Recently created coins</h3>
-            <ul id="customCoinList">
-              <li><span>King's Gold</span><em>+8.4%</em></li>
-              <li><span>Carib Mint</span><em>+4.6%</em></li>
-              <li><span>Blue Horizon</span><em>+2.1%</em></li>
-            </ul>
-          </div>
         </div>
 
         <section class="coin-market card-glass" aria-labelledby="coinMarketTitle">
           <div class="coin-market-head">
             <div>
               <span class="eyebrow">Your market</span>
-              <h3 id="coinMarketTitle">Publish a coin to view its chart</h3>
+              <h3 id="coinMarketTitle">Deploy an ERC-20 to view its local demo chart</h3>
+              <div class="positions-market-row coin-market-controls">
+                <label class="positions-market-selector">
+                  <span>Time chart</span>
+                  <select id="coinTimeSelect" aria-label="Choose chart timeframe">
+                    <optgroup label="Seconds"><option value="1s">1 second</option></optgroup>
+                    <optgroup label="Minutes">
+                      <option value="1m">1 minute</option>
+                      <option value="5m">5 minutes</option>
+                      <option value="15m" selected>15 minutes</option>
+                    </optgroup>
+                    <optgroup label="Hours">
+                      <option value="1h">1 hour</option>
+                      <option value="4h">4 hours</option>
+                    </optgroup>
+                  </select>
+                </label>
+                <div class="positions-tools-menu">
+                  <button class="positions-tools-button" id="coinToolsButton" type="button" aria-expanded="false" aria-controls="coinToolsOptions">Tools</button>
+                  <div class="positions-tools-options" id="coinToolsOptions" hidden>
+                    <button type="button" data-coin-chart-tool="import">Import Indicator</button>
+                    <button type="button" data-coin-chart-tool="create">Create Indicator</button>
+                    <button type="button" data-coin-chart-tool="custom-candles">Custom Candlesticks</button>
+                  </div>
+                </div>
+              </div>
             </div>
             <div class="coin-price-readout">
               <strong id="coinCurrentPrice">--</strong>
@@ -126,67 +160,80 @@
               <button class="btn btn-danger" id="stopMarketSubmit" type="submit">Place Sell Market</button>
             </form>
           </div>
-          <p class="coin-order-status" id="stopMarketStatus" role="status"></p>
+          <p class="coin-order-status" id="stopMarketStatus" role="status">The chart and order panel are a local demo; orders do not execute on-chain.</p>
         </section>
 
-        <div class="coin-info card-glass">
-          <h3>How to Create Your Coin</h3>
-          <div class="info-grid">
-            <div class="info-card">
-              <h4>1. Enter Coin Details</h4>
-              <p>Choose a unique name, symbol, and website URL for your cryptocurrency. This information will be displayed on the marketplace.</p>
-            </div>
-            <div class="info-card">
-              <h4>2. Upload Coin Image</h4>
-              <p>Add a professional logo or icon for your coin. This helps users identify and remember your coin in the marketplace.</p>
-            </div>
-            <div class="info-card">
-              <h4>3. Set Publishing Fee</h4>
-              <p>Decide your coin's publishing fee. This is the cost for listing your coin on the Makings marketplace.</p>
-            </div>
-            <div class="info-card">
-              <h4>4. Publish to Market</h4>
-              <p>Submit your coin to the marketplace. Once published, traders can buy, sell, and trade your coin on Makings.</p>
-            </div>
-          </div>
+        <div class="card-glass custom-coin-list">
+          <h3>Your deployed ERC-20 tokens</h3>
+          <ul id="customCoinList"></ul>
         </div>
 
         <div class="coin-benefits card-glass">
           <h3>Benefits of Creating Your Coin</h3>
           <div class="benefits-grid">
             <div class="benefit-item">
-              <span class="benefit-icon">🚀</span>
+              <span class="benefit-icon">ðŸš€</span>
               <h4>Global Reach</h4>
-              <p>Access to millions of traders on the Makings platform worldwide.</p>
+              <p>Your token can be transferred by compatible wallets on the network you selected.</p>
             </div>
             <div class="benefit-item">
-              <span class="benefit-icon">💰</span>
+              <span class="benefit-icon">ðŸ’°</span>
               <h4>Monetization</h4>
-              <p>Earn from your coin's trading volume and market performance.</p>
+              <p>The token has a fixed initial supply minted to your connected wallet.</p>
             </div>
             <div class="benefit-item">
-              <span class="benefit-icon">📊</span>
+              <span class="benefit-icon">ðŸ“Š</span>
               <h4>Live Analytics</h4>
-              <p>Track your coin's performance with real-time charts and statistics.</p>
+              <p>Find your deployed token contract on its network's block explorer.</p>
             </div>
             <div class="benefit-item">
-              <span class="benefit-icon">🔒</span>
+              <span class="benefit-icon">ðŸ”’</span>
               <h4>Secure Platform</h4>
-              <p>Your coin is protected by Makings' enterprise-grade security infrastructure.</p>
+              <p>The token follows OpenZeppelin's ERC-20 implementation. Keep your wallet secure.</p>
             </div>
           </div>
         </div>
       </section>
+
+      <section class="crypto-wallet-form wallet-nft-panel card-glass" aria-labelledby="walletNftHeading">
+        <h3 id="walletNftHeading">Your NFTs</h3>
+        <p>Connect an EVM wallet above or a Solana wallet below to discover NFTs. Your Moralis API key stays in this page's memory.</p>
+        <button class="btn btn-secondary" id="walletNftSolanaConnect" type="button">Connect Solana wallet</button>
+        <p id="walletNftSolanaStatus" class="wallet-nft-discovery-status" role="status" aria-live="polite">Solana wallet not connected.</p>
+        <form id="walletNftDiscoveryForm" class="wallet-nft-discovery-form">
+          <label>Moralis API key<input type="password" id="walletNftApiKey" autocomplete="off" spellcheck="false" required /></label>
+          <button class="btn btn-primary" id="walletNftDiscoverButton" type="submit">Discover NFTs</button>
+        </form>
+        <p class="wallet-nft-api-help">Get a key from <a href="https://admin.moralis.com/" target="_blank" rel="noopener noreferrer">Moralis</a>. It is sent only to Moralis for NFT lookup requests.</p>
+        <p id="walletNftDiscoveryStatus" class="wallet-nft-discovery-status" role="status" aria-live="polite">Connect an EVM wallet above, then enter a Moralis API key to discover NFTs.</p>
+        <div class="wallet-nft-list" id="walletNftDiscoveryList" aria-live="polite"></div>
+        <h4 class="wallet-nft-manual-heading">Track an EVM ERC-721 NFT</h4>
+        <form id="walletNftForm">
+          <label>Network<select id="walletNftNetwork"><option value="ethereum">Ethereum</option><option value="bsc">BNB Smart Chain</option><option value="polygon">Polygon</option></select></label>
+          <label>Contract address<input id="walletNftContract" type="text" autocomplete="off" spellcheck="false" required /></label>
+          <label>Token ID<input id="walletNftTokenId" type="text" inputmode="numeric" autocomplete="off" required /></label>
+          <button class="btn btn-secondary" id="walletNftAddButton" type="submit">Track NFT</button>
+        </form>
+        <div class="wallet-nft-list" id="walletNftList"></div>
+      </section>
     </main>
 
     <footer class="site-footer">
-      <p>© 2026 Makings | Crypto, investment, and secure digital trading.</p>
+      <p>Â© 2026 BillionairesXchange | Crypto, investment, and secure digital trading.</p>
     </footer>
 
     <div id="toast" class="toast" aria-live="polite">Coin published successfully!</div>
 
-    <script>
+    <script type="module">
       const coinForm = document.getElementById('coinForm');
+      const coinWalletButton = document.getElementById('coinWalletButton');
+      const coinWalletStatus = document.getElementById('coinWalletStatus');
+      const coinNetwork = document.getElementById('coinNetwork');
+      const coinNetworkName = document.getElementById('coinNetworkName');
+      const coinNetworkNotice = document.getElementById('coinNetworkNotice');
+      const coinPublishButton = document.getElementById('coinPublishButton');
+      const coinDeploymentStatus = document.getElementById('coinDeploymentStatus');
+      const customCoinList = document.getElementById('customCoinList');
       const coinChart = document.getElementById('coinCandleChart');
       const coinChartEmpty = document.getElementById('coinChartEmpty');
       const coinMarketTitle = document.getElementById('coinMarketTitle');
@@ -194,6 +241,9 @@
       const coinCandleStatus = document.getElementById('coinCandleStatus');
       const coinChartWrap = document.querySelector('.coin-chart-wrap');
       const coinChartResizer = document.getElementById('coinChartResizer');
+      const coinTimeSelect = document.getElementById('coinTimeSelect');
+      const coinToolsButton = document.getElementById('coinToolsButton');
+      const coinToolsOptions = document.getElementById('coinToolsOptions');
       const stopMarketForm = document.getElementById('stopMarketForm');
       const stopMarketSide = document.getElementById('stopMarketSide');
       const stopMarketPrice = document.getElementById('stopMarketPrice');
@@ -202,9 +252,156 @@
       const stopMarketStatus = document.getElementById('stopMarketStatus');
       let activeCoin = JSON.parse(localStorage.getItem('createdCoin') || 'null');
       let candles = [];
+      let coinChartInterval = coinTimeSelect.value;
+      const coinChartTools = { indicators: [], candleStyle: { bodyWidth: 56, wickWidth: 1 } };
+      const coinChartIntervalMs = { '1s': 1000, '1m': 60000, '5m': 300000, '15m': 900000, '1h': 3600000, '4h': 14400000 };
+      const deploymentNetworks = {
+        ethereum: {
+          name: 'Ethereum',
+          chainId: 1,
+          chainIdHex: '0x1',
+          nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 },
+          rpcUrl: 'https://ethereum-rpc.publicnode.com',
+          explorerUrl: 'https://etherscan.io',
+          gasSymbol: 'ETH'
+        },
+        bsc: {
+          name: 'BNB Smart Chain',
+          chainId: 56,
+          chainIdHex: '0x38',
+          nativeCurrency: { name: 'BNB', symbol: 'BNB', decimals: 18 },
+          rpcUrl: 'https://bsc-dataseed.binance.org',
+          explorerUrl: 'https://bscscan.com',
+          gasSymbol: 'BNB'
+        },
+        polygon: {
+          name: 'Polygon PoS',
+          chainId: 137,
+          chainIdHex: '0x89',
+          nativeCurrency: { name: 'POL', symbol: 'POL', decimals: 18 },
+          rpcUrl: 'https://polygon-rpc.com',
+          explorerUrl: 'https://polygonscan.com',
+          gasSymbol: 'POL'
+        }
+      };
 
+      function readSavedCoins() {
+        try {
+          const savedCoins = JSON.parse(localStorage.getItem('customCoins') || '[]');
+          return Array.isArray(savedCoins) ? savedCoins : [];
+        } catch (error) {
+          console.error('Unable to read saved coin deployments:', error);
+          return [];
+        }
+      }
+
+      function renderDeployedCoins() {
+        const deployedCoins = readSavedCoins().filter((coin) => coin.contractAddress);
+        customCoinList.replaceChildren();
+        if (!deployedCoins.length) {
+          const emptyState = document.createElement('li');
+          emptyState.textContent = 'No ERC-20 tokens deployed yet.';
+          customCoinList.appendChild(emptyState);
+          return;
+        }
+
+        deployedCoins.slice().reverse().forEach((coin) => {
+          const item = document.createElement('li');
+          const label = document.createElement('span');
+          label.textContent = `${coin.name} (${coin.symbol}) Â· ${coin.network || 'EVM network'}`;
+          const link = document.createElement('a');
+          const network = Object.values(deploymentNetworks).find((item) => item.chainId === Number(coin.chainId));
+          link.href = `${network?.explorerUrl || 'https://etherscan.io'}/address/${encodeURIComponent(coin.contractAddress)}`;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.textContent = 'View contract';
+          item.append(label, link);
+          customCoinList.appendChild(item);
+        });
+      }
+
+      function selectedDeploymentNetwork() {
+        const network = deploymentNetworks[coinNetwork.value];
+        if (!network) throw new Error('Choose a supported deployment network.');
+        return network;
+      }
+
+      function updateDeploymentNetwork() {
+        const network = selectedDeploymentNetwork();
+        coinNetworkName.textContent = network.name;
+        coinNetworkNotice.textContent = `ERC-20 deployment requires a wallet on ${network.name} and ${network.gasSymbol} for gas. Review and confirm the transaction in your wallet.`;
+        coinWalletButton.textContent = `Connect ${network.name} wallet`;
+        coinPublishButton.textContent = `Deploy ERC-20 on ${network.name}`;
+        coinWalletStatus.textContent = 'Wallet not connected';
+      }
+
+      async function connectDeploymentWallet(network) {
+        if (!window.ethereum) {
+          throw new Error('No compatible wallet found. Install MetaMask or another injected wallet.');
+        }
+
+        const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+        if (!Array.isArray(accounts) || !accounts.length) {
+          throw new Error('No wallet account was returned. Unlock your wallet and try again.');
+        }
+
+        let chainId = await window.ethereum.request({ method: 'eth_chainId' });
+        if (chainId.toLowerCase() !== network.chainIdHex) {
+          try {
+            await window.ethereum.request({
+              method: 'wallet_switchEthereumChain',
+              params: [{ chainId: network.chainIdHex }]
+            });
+          } catch (error) {
+            if (error.code !== 4902) throw error;
+            await window.ethereum.request({
+              method: 'wallet_addEthereumChain',
+              params: [{
+                chainId: network.chainIdHex,
+                chainName: network.name,
+                nativeCurrency: network.nativeCurrency,
+                rpcUrls: [network.rpcUrl],
+                blockExplorerUrls: [network.explorerUrl]
+              }]
+            });
+          }
+          chainId = await window.ethereum.request({ method: 'eth_chainId' });
+        }
+        if (chainId.toLowerCase() !== network.chainIdHex) {
+          throw new Error(`Switch your wallet to ${network.name} mainnet (chain ID ${network.chainId}) to deploy.`);
+        }
+
+        const { BrowserProvider } = await import('https://cdn.jsdelivr.net/npm/ethers@6.15.0/+esm');
+        const provider = new BrowserProvider(window.ethereum);
+        const signer = await provider.getSigner();
+        return { signer, address: await signer.getAddress(), network };
+      }
+
+      coinNetwork.addEventListener('change', updateDeploymentNetwork);
+      updateDeploymentNetwork();
+      coinWalletButton.addEventListener('click', async () => {
+        coinWalletButton.disabled = true;
+        const network = selectedDeploymentNetwork();
+        coinWalletStatus.textContent = `Connecting wallet and checking ${network.name} network...`;
+        try {
+          const { address } = await connectDeploymentWallet(network);
+          coinWalletStatus.textContent = `Connected on ${network.name}: ${address}`;
+        } catch (error) {
+          coinWalletStatus.textContent = error.code === 4001
+            ? 'Wallet connection or network change was rejected.'
+            : error.message || 'Unable to connect to the wallet.';
+        } finally {
+          coinWalletButton.disabled = false;
+        }
+      });
+
+      renderDeployedCoins();
       const formatPrice = (value) => '$' + value.toFixed(value < 1 ? 6 : 2);
-      const formatTime = (timestamp) => new Intl.DateTimeFormat([], { hour: 'numeric', minute: '2-digit' }).format(new Date(timestamp));
+      const formatTime = (timestamp) => new Intl.DateTimeFormat([], {
+        hour: 'numeric',
+        minute: '2-digit',
+        ...(coinChartInterval === '1s' ? { second: '2-digit' } : {})
+      }).format(new Date(timestamp));
 
       function seedCandles(coin) {
         let seed = [...(coin.symbol + coin.name)].reduce((total, character) => total + character.charCodeAt(0), 0);
@@ -216,32 +413,44 @@
           const low = Math.min(open, close) * 0.994;
           seed = (seed * 9301 + 49297) % 233280;
           price = close;
-          return { time: Date.now() - (31 - index) * 900000, open, high, low, close };
+          return { time: Date.now() - (31 - index) * coinChartIntervalMs[coinChartInterval], open, high, low, close };
         });
       }
 
       function drawCoinChart() {
-        if (!activeCoin || !candles.length) return;
+        if (!activeCoin || !candles.length) {
+          coinChart.width = Math.max(320, coinChart.clientWidth || 320);
+          coinChart.height = Math.max(260, coinChart.clientHeight || 260);
+          const emptyContext = coinChart.getContext('2d');
+          emptyContext.clearRect(0, 0, coinChart.width, coinChart.height);
+          return;
+        }
         const bounds = coinChart.getBoundingClientRect();
         const ratio = window.devicePixelRatio || 1;
-        coinChart.width = Math.max(320, bounds.width * ratio);
+        const width = Math.max(320, bounds.width);
         const height = Math.max(260, coinChart.clientHeight || 310);
+        coinChart.width = width * ratio;
         coinChart.height = height * ratio;
         const context = coinChart.getContext('2d');
         context.setTransform(ratio, 0, 0, ratio, 0, 0);
-        const width = Math.max(320, bounds.width);
-        const pad = { top: 22, right: 62, bottom: 36, left: 12 };
-        const visibleCandles = candles.slice(-24);
-        const prices = visibleCandles.flatMap((candle) => [candle.high, candle.low]);
+        const pad = { top: 18, right: 72, bottom: 38, left: 12 };
+        const visibleCandles = candles.slice(-36);
+        const intervalMs = coinChartIntervalMs[coinChartInterval];
+        const latestTime = Math.floor(Date.now() / intervalMs) * intervalMs;
+        const chartCandles = visibleCandles.map((candle, index) => ({
+          ...candle,
+          time: latestTime - (visibleCandles.length - 1 - index) * intervalMs
+        }));
+        const prices = chartCandles.flatMap((candle) => [candle.high, candle.low]);
         const min = Math.min(...prices) * 0.997;
         const max = Math.max(...prices) * 1.003;
-        const candleWidth = (width - pad.left - pad.right) / visibleCandles.length;
-        const y = (price) => pad.top + (max - price) / (max - min) * (height - pad.top - pad.bottom);
+        const xStep = (width - pad.left - pad.right) / Math.max(chartCandles.length - 1, 1);
+        const y = (price) => pad.top + (max - price) / (max - min || 1) * (height - pad.top - pad.bottom);
         context.clearRect(0, 0, width, height);
         context.fillStyle = 'rgba(0, 0, 0, .18)';
         context.fillRect(0, 0, width, height);
-        context.font = '12px Inter, sans-serif';
-        context.strokeStyle = 'rgba(212, 175, 55, .12)';
+        context.font = '11px Inter, sans-serif';
+        context.strokeStyle = 'rgba(245, 245, 245, .12)';
         context.fillStyle = '#cfc5a2';
         for (let row = 0; row < 5; row += 1) {
           const price = min + (max - min) * row / 4;
@@ -252,32 +461,71 @@
           context.stroke();
           context.fillText(formatPrice(price), width - pad.right + 8, lineY + 4);
         }
-        visibleCandles.forEach((candle, index) => {
-          const centerX = pad.left + index * candleWidth + candleWidth / 2;
+        chartCandles.forEach((candle, index) => {
+          const centerX = pad.left + index * xStep;
           const rising = candle.close >= candle.open;
           const color = rising ? '#31d598' : '#ff6b7a';
           context.strokeStyle = color;
           context.fillStyle = color;
+          context.lineWidth = coinChartTools.candleStyle.wickWidth;
           context.beginPath();
           context.moveTo(centerX, y(candle.high));
           context.lineTo(centerX, y(candle.low));
           context.stroke();
           const bodyTop = y(Math.max(candle.open, candle.close));
           const bodyHeight = Math.max(2, Math.abs(y(candle.open) - y(candle.close)));
-          context.fillRect(centerX - Math.max(3, candleWidth * .28), bodyTop, Math.max(6, candleWidth * .56), bodyHeight);
-          if (index === 0 || index === visibleCandles.length - 1 || index % 6 === 0) {
+          const bodyWidth = Math.max(4, xStep * coinChartTools.candleStyle.bodyWidth / 100);
+          context.fillRect(centerX - bodyWidth / 2, bodyTop, bodyWidth, bodyHeight);
+          if (index === 0 || index === chartCandles.length - 1 || index % 9 === 0) {
             context.fillStyle = '#cfc5a2';
-            context.fillText(formatTime(candle.time), centerX - 20, height - 12);
+            context.fillText(formatTime(candle.time), centerX - 18, height - 12);
           }
         });
-        coinCurrentPrice.textContent = formatPrice(visibleCandles[visibleCandles.length - 1].close);
+        const closeValues = chartCandles.map((candle) => candle.close);
+        coinChartTools.indicators.forEach((indicator) => {
+          const values = closeValues.map((value, index) => {
+            const start = Math.max(0, index - indicator.period + 1);
+            const points = closeValues.slice(start, index + 1);
+            if (points.length < indicator.period) return null;
+            if (indicator.type === 'sma') return points.reduce((sum, point) => sum + point, 0) / points.length;
+            const multiplier = 2 / (indicator.period + 1);
+            return points.reduce((ema, point, pointIndex) => pointIndex === 0 ? point : point * multiplier + ema * (1 - multiplier), points[0]);
+          });
+          context.beginPath();
+          context.lineWidth = 2;
+          context.strokeStyle = indicator.color;
+          let started = false;
+          values.forEach((value, index) => {
+            if (value === null) return;
+            const pointX = pad.left + index * xStep;
+            if (!started) {
+              context.moveTo(pointX, y(value));
+              started = true;
+            } else {
+              context.lineTo(pointX, y(value));
+            }
+          });
+          if (started) context.stroke();
+        });
+        coinCurrentPrice.textContent = formatPrice(chartCandles[chartCandles.length - 1].close);
       }
 
       function showCoin(coin) {
         activeCoin = coin;
-        candles = seedCandles(coin);
-        coinMarketTitle.textContent = coin.name + ' (' + coin.symbol + ')';
-        coinCandleStatus.textContent = '15m candles • local market feed';
+        let savedHistory = {};
+        try {
+          savedHistory = JSON.parse(localStorage.getItem('customCoinMarketHistory') || '{}');
+        } catch (error) {
+          savedHistory = {};
+        }
+        const storedCandles = savedHistory[coin.symbol];
+        candles = Array.isArray(storedCandles) && storedCandles.length
+          ? storedCandles.filter((candle) => Number.isFinite(candle.open) && Number.isFinite(candle.close)).slice(-500)
+          : seedCandles(coin);
+        savedHistory[coin.symbol] = candles;
+        localStorage.setItem('customCoinMarketHistory', JSON.stringify(savedHistory));
+        coinMarketTitle.textContent = `${coin.name} (${coin.symbol}) Â· ${coinChartInterval}`;
+        coinCandleStatus.textContent = `${coinChartInterval} candles â€¢ local market feed`;
         coinChartEmpty.hidden = true;
         stopMarketPrice.value = candles[candles.length - 1].close.toFixed(6);
         drawCoinChart();
@@ -297,6 +545,64 @@
 
       stopMarketSide.addEventListener('change', updateStopMarketButton);
       updateStopMarketButton();
+      coinTimeSelect.addEventListener('change', () => {
+        coinChartInterval = coinTimeSelect.value;
+        if (activeCoin) coinMarketTitle.textContent = `${activeCoin.name} (${activeCoin.symbol}) Â· ${coinChartInterval}`;
+        coinCandleStatus.textContent = `${coinChartInterval} candles â€¢ local market feed`;
+        drawCoinChart();
+      });
+      coinToolsButton.addEventListener('click', () => {
+        const isOpen = coinToolsOptions.hidden;
+        coinToolsOptions.hidden = !isOpen;
+        coinToolsButton.setAttribute('aria-expanded', String(isOpen));
+      });
+      document.querySelectorAll('[data-coin-chart-tool]').forEach((tool) => {
+        tool.addEventListener('click', () => {
+          coinToolsOptions.hidden = true;
+          coinToolsButton.setAttribute('aria-expanded', 'false');
+          if (tool.dataset.coinChartTool === 'import') {
+            const imported = window.prompt('Paste indicator JSON');
+            if (!imported) {
+              coinCandleStatus.textContent = 'Indicator import cancelled.';
+              return;
+            }
+            try {
+              const indicator = JSON.parse(imported);
+              if (!indicator.name || !['sma', 'ema'].includes(indicator.type)) throw new Error('Unsupported indicator');
+              const period = Number(indicator.period);
+              if (!Number.isInteger(period) || period < 2 || period > 100) throw new Error('Invalid period');
+              coinChartTools.indicators.push({ name: indicator.name, type: indicator.type, period, color: indicator.color || '#f3c969' });
+              drawCoinChart();
+              coinCandleStatus.textContent = `${indicator.name} imported and drawn on the local market chart.`;
+            } catch (error) {
+              coinCandleStatus.textContent = 'Import failed. Use JSON with name, type (sma or ema), period, and optional color.';
+            }
+          }
+          if (tool.dataset.coinChartTool === 'create') {
+            const name = window.prompt('Indicator name');
+            const type = (window.prompt('Indicator type: sma or ema', 'sma') || '').toLowerCase();
+            const period = Number(window.prompt('Period (2-100)', '20'));
+            if (!name || !['sma', 'ema'].includes(type) || !Number.isInteger(period) || period < 2 || period > 100) {
+              coinCandleStatus.textContent = 'Indicator creation cancelled or invalid.';
+              return;
+            }
+            coinChartTools.indicators.push({ name, type, period, color: '#ffb86b' });
+            drawCoinChart();
+            coinCandleStatus.textContent = `${name} ${type.toUpperCase()} (${period}) drawn on the local market chart.`;
+          }
+          if (tool.dataset.coinChartTool === 'custom-candles') {
+            const bodyWidth = Number(window.prompt('Candle body width (10-90%)', String(coinChartTools.candleStyle.bodyWidth)));
+            const wickWidth = Number(window.prompt('Candle wick width (1-5px)', String(coinChartTools.candleStyle.wickWidth)));
+            if (!Number.isFinite(bodyWidth) || !Number.isFinite(wickWidth) || bodyWidth < 10 || bodyWidth > 90 || wickWidth < 1 || wickWidth > 5) {
+              coinCandleStatus.textContent = 'Custom candlestick settings cancelled or invalid.';
+              return;
+            }
+            coinChartTools.candleStyle = { bodyWidth, wickWidth };
+            drawCoinChart();
+            coinCandleStatus.textContent = `Custom candlesticks applied: ${bodyWidth}% body width and ${wickWidth}px wick width.`;
+          }
+        });
+      });
       window.addEventListener('resize', drawCoinChart);
       if (coinChartResizer && coinChartWrap) {
         coinChartResizer.addEventListener('pointerdown', (event) => {
@@ -325,29 +631,146 @@
           coinChartResizer.addEventListener('pointercancel', stopResize);
         });
       }
-      coinForm.addEventListener('submit', (event) => {
+      async function createCoinLogo(file) {
+        if (!file || !file.size) return '';
+        if (!file.type.startsWith('image/')) throw new Error('Choose an image file for the coin logo.');
+        if (file.size > 5 * 1024 * 1024) throw new Error('Choose a coin image smaller than 5 MB.');
+
+        const image = await createImageBitmap(file);
+        const logoSize = 128;
+        const scale = Math.min(logoSize / image.width, logoSize / image.height, 1);
+        const canvas = document.createElement('canvas');
+        canvas.width = logoSize;
+        canvas.height = logoSize;
+        const context = canvas.getContext('2d');
+        const width = image.width * scale;
+        const height = image.height * scale;
+        context.drawImage(image, (logoSize - width) / 2, (logoSize - height) / 2, width, height);
+        image.close();
+        return canvas.toDataURL('image/png');
+      }
+
+      coinForm.addEventListener('submit', async (event) => {
         event.preventDefault();
         const formData = new FormData(event.target);
-        const coin = {
-          name: formData.get('coinName').trim(),
-          symbol: formData.get('coinSymbol').trim().toUpperCase(),
-          createdAt: Date.now()
-        };
-        const savedCoins = JSON.parse(localStorage.getItem('customCoins') || '[]');
-        const existingIndex = savedCoins.findIndex((savedCoin) => savedCoin.symbol === coin.symbol);
-        if (existingIndex >= 0) {
-          savedCoins[existingIndex] = coin;
-        } else {
-          savedCoins.push(coin);
+        const name = formData.get('coinName').trim();
+        const symbol = formData.get('coinSymbol').trim().toUpperCase();
+        const initialSupply = formData.get('initialSupply').trim();
+        if (!/^[A-Z0-9]{2,8}$/.test(symbol)) {
+          coinDeploymentStatus.textContent = 'Enter a token symbol containing 2 to 8 letters or numbers.';
+          return;
         }
-        localStorage.setItem('customCoins', JSON.stringify(savedCoins));
-        localStorage.setItem('createdCoin', JSON.stringify(coin));
-        showCoin(coin);
-        const toast = document.getElementById('toast');
-        toast.textContent = coin.name + ' published to market successfully!';
-        toast.classList.add('show');
-        setTimeout(() => toast.classList.remove('show'), 5000);
-        event.target.reset();
+        if (!initialSupply || !Number.isFinite(Number(initialSupply)) || Number(initialSupply) <= 0) {
+          coinDeploymentStatus.textContent = 'Enter an initial token supply greater than zero.';
+          return;
+        }
+
+        coinPublishButton.disabled = true;
+        coinNetwork.disabled = true;
+        coinPublishButton.textContent = 'Preparing deployment...';
+        coinDeploymentStatus.textContent = 'Preparing your ERC-20 deployment. Confirm the transaction in your wallet when prompted.';
+        let submittedTransactionHash = '';
+        let transactionReverted = false;
+        try {
+          const logo = await createCoinLogo(formData.get('coinImage'));
+          const { ContractFactory, parseUnits } = await import('https://cdn.jsdelivr.net/npm/ethers@6.15.0/+esm');
+          const { erc20Artifact } = await import('./contracts/erc20-artifact.js');
+          const network = selectedDeploymentNetwork();
+          const { signer, address: walletAddress } = await connectDeploymentWallet(network);
+          const supplyInBaseUnits = parseUnits(initialSupply, 18);
+          const factory = new ContractFactory(erc20Artifact.abi, erc20Artifact.bytecode, signer);
+          const token = await factory.deploy(name, symbol, supplyInBaseUnits);
+          const transaction = token.deploymentTransaction();
+          if (!transaction) throw new Error('The wallet did not return a deployment transaction.');
+          submittedTransactionHash = transaction.hash;
+          coinPublishButton.textContent = 'Waiting for confirmation...';
+          coinDeploymentStatus.textContent = `Deployment submitted (${transaction.hash}). Waiting for ${network.name} confirmation...`;
+          const receipt = await transaction.wait();
+          if (!receipt || receipt.status !== 1) {
+            transactionReverted = Boolean(receipt);
+            throw new Error(`The ${network.name} transaction was not confirmed successfully.`);
+          }
+          const contractAddress = await token.getAddress();
+          const coin = {
+            name,
+            symbol,
+            website: formData.get('website').trim(),
+            initialSupply,
+            decimals: 18,
+            logo,
+            createdAt: Date.now(),
+            network: network.name,
+            chainId: network.chainId,
+            walletAddress,
+            contractAddress,
+            transactionHash: transaction.hash
+          };
+          let localSaveError = false;
+          try {
+            const savedCoins = readSavedCoins();
+            const existingIndex = savedCoins.findIndex((savedCoin) => savedCoin.contractAddress === contractAddress);
+            if (existingIndex >= 0) savedCoins[existingIndex] = coin;
+            else savedCoins.push(coin);
+            localStorage.setItem('customCoins', JSON.stringify(savedCoins));
+            localStorage.setItem('createdCoin', JSON.stringify(coin));
+            showCoin(coin);
+            renderDeployedCoins();
+          } catch (error) {
+            localSaveError = true;
+            console.error('Token deployed, but the local listing could not be saved:', error);
+          }
+          coinDeploymentStatus.replaceChildren(
+            document.createTextNode(localSaveError
+              ? 'Token deployed, but could not be saved in this browser. Contract: '
+              : 'Deployment confirmed. Contract: ')
+          );
+          const contractLink = document.createElement('a');
+          contractLink.href = `${network.explorerUrl}/address/${encodeURIComponent(contractAddress)}`;
+          contractLink.target = '_blank';
+          contractLink.rel = 'noopener noreferrer';
+          contractLink.textContent = contractAddress;
+          coinDeploymentStatus.appendChild(contractLink);
+          if (!localSaveError) coinDeploymentStatus.append(' Â· tracked in this browser on the home page.');
+          const toast = document.getElementById('toast');
+          toast.textContent = `${coin.name} (${coin.symbol}) deployed to ${network.name} successfully.`;
+          toast.classList.add('show');
+          setTimeout(() => toast.classList.remove('show'), 5000);
+          if (typeof window.bxcAddNotification !== 'function') {
+            console.error('The Create Coin deployment notification could not be saved because the notification inbox is unavailable.');
+          } else {
+            window.bxcAddNotification({
+              source: 'Create Coin',
+              title: 'Token deployment confirmed',
+              message: `${coin.name} (${coin.symbol}) was confirmed on ${network.name}. Contract: ${contractAddress}.`,
+              type: 'info'
+            });
+          }
+          event.target.reset();
+        } catch (error) {
+          if (submittedTransactionHash) {
+            coinDeploymentStatus.replaceChildren(
+              document.createTextNode(transactionReverted
+                ? 'The deployment transaction reverted. Check its status on the selected network explorer: '
+                : 'The deployment transaction was submitted but confirmation could not be verified. Check its status before retrying: ')
+            );
+            const transactionLink = document.createElement('a');
+            const network = deploymentNetworks[coinNetwork.value];
+            transactionLink.href = `${network.explorerUrl}/tx/${encodeURIComponent(submittedTransactionHash)}`;
+            transactionLink.target = '_blank';
+            transactionLink.rel = 'noopener noreferrer';
+            transactionLink.textContent = submittedTransactionHash;
+            coinDeploymentStatus.appendChild(transactionLink);
+          } else {
+            coinDeploymentStatus.textContent = error.code === 4001
+              ? 'Wallet request rejected. No deployment transaction was submitted.'
+              : error.message || 'Token deployment failed before a transaction was submitted.';
+          }
+          console.error('ERC-20 deployment failed:', error);
+        } finally {
+          coinPublishButton.disabled = false;
+          coinNetwork.disabled = false;
+          updateDeploymentNetwork();
+        }
       });
 
       stopMarketForm.addEventListener('submit', (event) => {
@@ -364,6 +787,8 @@
       });
     </script>
     <script src="script.js"></script>
-    <script src="auth.js"></script>
-  </body>
+    <script type="module" src="auth.js"></script>
+    <script type="module" src="create-coin-nfts.js"></script>
+    <script src="site-header.js"></script>
+</body>
 </html>
